@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-950: #0E2018;
+  --color-forest-900: #132B21;
+  --color-forest-800: #1B4D3E;
+  --color-forest-700: #225E4C;
+  --color-forest-100: #E8EFEA;
+  --color-forest-50: #F4F7F5;
+
+  --color-gold-700: #805F1E;
+  --color-gold-600: #96732C;
+  --color-gold-500: #B58E3E;
+  --color-gold-200: #E6D6AE;
+  --color-gold-50: #FAF6EC;
+
+  --color-canvas: #F8F9F7;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F2F4F0;
+  --color-line: #E1E6E0;
+  --color-ink: #18221D;
+  --color-muted: #526058;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom thin scrollbars for workspace panes */
+.caseleaf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.caseleaf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.caseleaf-scroll::-webkit-scrollbar-thumb {
+  background: #CFD7D0;
+  border-radius: 9999px;
+}
+
+.caseleaf-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B0BEB3;
+}
+
+/* Citation highlight pulse in PDF / text viewer */
+@keyframes citation-glow {
+  0% { background-color: rgba(181, 142, 62, 0.42); }
+  50% { background-color: rgba(181, 142, 62, 0.2); }
+  100% { background-color: rgba(181, 142, 62, 0.32); }
+}
+
+.citation-highlight {
+  background-color: rgba(181, 142, 62, 0.28);
+  border-radius: 2px;
+  padding: 0 2px;
+  animation: citation-glow 1.2s ease-out 1;
+}
+
+/* Markdown prose inside chat answers */
+.legal-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #1C2722;
+}
+
+.legal-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.legal-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-prose h2,
+.legal-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #132B21;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.3;
+}
+
+.legal-prose h3 {
+  font-size: 1.05rem;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+}
+
+.legal-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+}
+
+.legal-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: #132B21;
+  background-color: #F2F4F0;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #CFD7D0;
+}
+
+.legal-prose td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #E1E6E0;
+  vertical-align: top;
+}
+
+.legal-prose strong {
+  color: #132B21;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citation-highlight {
+    animation: none;
+  }
+}
